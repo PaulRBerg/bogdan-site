@@ -1,235 +1,126 @@
-import type { LucideIcon } from "lucide-react";
-import { Code, Component, Layers, Package, Palette, Shield, Terminal, Zap } from "lucide-react";
-import Image from "next/image";
+import { Bot, Sparkles, Terminal } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/ui/Button";
-import { ContactForm } from "@/ui/ContactForm";
-import { SmartLink } from "@/ui/SmartLink";
+
+import { FEATURED_AGENTS, MAJOR_AGENTS, NOTABLE_AGENTS } from "@/lib/agents";
+import { AgentCard } from "@/ui/AgentCard";
 import { Timestamp } from "@/ui/Timestamp";
 
-type TechItem = {
-  name: string;
-  description: string;
-  icon: LucideIcon;
-  url: string;
-  version: string;
-};
-
-const TECH_STACK: TechItem[] = [
-  {
-    description: "React framework",
-    icon: Zap,
-    name: "Next.js",
-    url: "https://nextjs.org",
-    version: "v16",
-  },
-  {
-    description: "UI library",
-    icon: Component,
-    name: "React",
-    url: "https://react.dev",
-    version: "v19",
-  },
-  {
-    description: "Typed functional effects",
-    icon: Layers,
-    name: "Effect-ts",
-    url: "https://effect.website",
-    version: "v3",
-  },
-  {
-    description: "Type safety",
-    icon: Code,
-    name: "TypeScript",
-    url: "https://typescriptlang.org",
-    version: "v5",
-  },
-  {
-    description: "Utility-first CSS",
-    icon: Palette,
-    name: "Tailwind CSS",
-    url: "https://tailwindcss.com",
-    version: "v4",
-  },
-  {
-    description: "Fast runtime",
-    icon: Package,
-    name: "Bun",
-    url: "https://bun.sh",
-    version: "",
-  },
-  {
-    description: "Linting & formatting",
-    icon: Shield,
-    name: "BiomeJS",
-    url: "https://biomejs.dev",
-    version: "",
-  },
-  {
-    description: "Task runner",
-    icon: Terminal,
-    name: "Just",
-    url: "https://just.systems",
-    version: "",
-  },
-];
-
-function HeaderSection() {
-  return (
-    <>
-      <Image
-        alt="Next.js logo"
-        className="h-auto w-45 dark:invert"
-        height={0}
-        priority
-        src="/next.svg"
-        width={0}
-      />
-      <ol className="list-inside list-decimal text-center font-mono text-sm/6">
-        <li className="mb-2 tracking-[-.01em]">
-          Get started by editing{" "}
-          <code className="rounded bg-black/5 px-1 py-0.5 font-mono font-semibold dark:bg-white/6">
-            app/page.tsx
-          </code>
-          .
-        </li>
-        <li className="tracking-[-.01em]">Save and see your changes instantly.</li>
-      </ol>
-    </>
-  );
-}
-
-function TechCard({ tech }: { tech: TechItem }) {
-  return (
-    <SmartLink
-      className="group cursor-pointer rounded-lg border border-black/8 bg-white/50 p-4 transition-colors hover:bg-black/5 dark:border-white/[.145] dark:bg-black/20 dark:hover:bg-white/5"
-      href={tech.url}
-    >
-      <tech.icon className="mb-2 h-6 w-6 text-black dark:text-white" />
-      <div className="font-semibold text-sm tracking-tight">
-        {tech.name}
-        {Boolean(tech.version) && (
-          <span className="ml-1 text-gray-600 dark:text-gray-400">{tech.version}</span>
-        )}
-      </div>
-      <div className="mt-1 text-gray-600 text-xs dark:text-gray-400">{tech.description}</div>
-    </SmartLink>
-  );
-}
-
-function TechStackSection() {
+function HeroSection() {
   const t = useTranslations("HomePage");
 
   return (
-    <div className="flex flex-col gap-4">
-      <h2 className="text-center font-semibold text-lg sm:text-left">{t("techStackHeading")}</h2>
-      <div className="grid grid-cols-2 gap-3">
-        {TECH_STACK.map((tech) => (
-          <TechCard key={tech.name} tech={tech} />
+    <section className="relative mb-16 flex flex-col items-center text-center sm:mb-24">
+      {/* Decorative elements */}
+      <div className="absolute -top-20 left-1/2 size-[600px] -translate-x-1/2 rounded-full bg-gradient-to-b from-cyan-500/10 via-transparent to-transparent blur-3xl" />
+
+      {/* Icon cluster */}
+      <div className="relative mb-8 flex items-center gap-4">
+        <Terminal className="size-8 text-neutral-500 sm:size-10" />
+        <Bot className="size-12 text-cyan-400 sm:size-16" />
+        <Sparkles className="size-8 text-amber-400 sm:size-10" />
+      </div>
+
+      {/* Title */}
+      <h1 className="animate-fade-in-up font-bold font-display text-4xl text-white tracking-tight sm:text-6xl md:text-7xl">
+        {t("title")}
+      </h1>
+      <span
+        className="mt-2 animate-fade-in-up font-bold font-display text-4xl text-cyan-400 tracking-tight sm:text-6xl md:text-7xl"
+        style={{ animationDelay: "100ms" }}
+      >
+        {t("subtitle")}
+      </span>
+
+      {/* Description */}
+      <p
+        className="mt-6 max-w-2xl animate-fade-in-up text-lg text-neutral-400 sm:text-xl"
+        style={{ animationDelay: "200ms" }}
+      >
+        {t("description")}
+      </p>
+    </section>
+  );
+}
+
+function SectionHeader({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <h2
+      className="mb-6 animate-fade-in-up font-display font-semibold text-neutral-500 text-sm uppercase tracking-widest"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      {children}
+    </h2>
+  );
+}
+
+function FeaturedSection() {
+  const t = useTranslations("HomePage");
+
+  return (
+    <section className="mb-16 sm:mb-20">
+      <SectionHeader delay={300}>{t("featuredHeading")}</SectionHeader>
+      <div className="grid gap-6 md:grid-cols-3">
+        {FEATURED_AGENTS.map((agent, index) => (
+          <AgentCard key={agent.id} agent={agent} index={index + 4} size="featured" />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-function InteractiveUISection() {
-  return (
-    <div className="flex flex-col gap-4">
-      <h2 className="text-center font-semibold text-lg sm:text-left">
-        Interactive UI with Tailwind Variants
-      </h2>
-      <div className="flex flex-col gap-4">
-        {/* CVA Button Variants Demo */}
-        <div className="flex flex-col items-center gap-4 sm:flex-row">
-          <Button asChild size="md" variant="primary">
-            <SmartLink href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-              <Image
-                alt="Vercel logomark"
-                className="h-5 w-5 dark:invert"
-                height={0}
-                src="/vercel.svg"
-                width={0}
-              />
-              Deploy now
-            </SmartLink>
-          </Button>
-          <Button asChild size="md" variant="secondary">
-            <SmartLink href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-              Read our docs
-            </SmartLink>
-          </Button>
-        </div>
+function MajorPlayersSection() {
+  const t = useTranslations("HomePage");
 
-        {/* Additional CVA Button Examples */}
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="ghost">
-            Ghost Button
-          </Button>
-          <Button size="sm" variant="primary">
-            Small Primary
-          </Button>
-          <Button size="lg" variant="secondary">
-            Large Secondary
-          </Button>
-        </div>
+  return (
+    <section className="mb-16 sm:mb-20">
+      <SectionHeader delay={700}>{t("majorHeading")}</SectionHeader>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {MAJOR_AGENTS.map((agent, index) => (
+          <AgentCard key={agent.id} agent={agent} index={index + 7} size="standard" />
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-function FormSection() {
+function NotableMentionsSection() {
+  const t = useTranslations("HomePage");
+
   return (
-    <div className="flex flex-col gap-4">
-      <h2 className="text-center font-semibold text-lg sm:text-left">
-        Form Validation with Effect Schema
-      </h2>
-      <ContactForm />
-    </div>
+    <section className="mb-12">
+      <SectionHeader delay={1000}>{t("notableHeading")}</SectionHeader>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {NOTABLE_AGENTS.map((agent, index) => (
+          <AgentCard key={agent.id} agent={agent} index={index + 10} size="compact" />
+        ))}
+      </div>
+    </section>
   );
 }
 
-function FooterLinks() {
+function Footer() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-[24px]">
-      <Button asChild size="sm" variant="ghost">
-        <SmartLink href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-          <Image alt="File icon" aria-hidden height={16} src="/file.svg" width={16} />
-          Learn
-        </SmartLink>
-      </Button>
-      <Button asChild size="sm" variant="ghost">
-        <SmartLink href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-          <Image alt="Window icon" aria-hidden height={16} src="/window.svg" width={16} />
-          Examples
-        </SmartLink>
-      </Button>
-      <Button asChild size="sm" variant="ghost">
-        <SmartLink href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-          <Image alt="Globe icon" aria-hidden height={16} src="/globe.svg" width={16} />
-          Go to nextjs.org →
-        </SmartLink>
-      </Button>
-    </div>
+    <footer className="mt-auto border-neutral-800 border-t pt-8 text-center">
+      <Timestamp className="text-neutral-500 text-sm" label="Last updated" />
+      <p className="mt-2 text-neutral-600 text-xs">
+        Data compiled from developer surveys, community feedback, and product analysis.
+      </p>
+    </footer>
   );
 }
 
 export default function Home() {
   return (
-    <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 p-8 pb-20 font-sans sm:p-20">
-      <main className="row-start-2 flex flex-col items-center gap-8">
-        <HeaderSection />
-
-        {/* Three Column Layout */}
-        <div className="grid w-full max-w-7xl grid-cols-1 gap-8 lg:grid-cols-3">
-          <TechStackSection />
-          <InteractiveUISection />
-          <FormSection />
-        </div>
-      </main>
-      <footer className="row-start-3 flex flex-col items-center justify-center gap-4">
-        <FooterLinks />
-        <Timestamp label="Template last updated" />
-      </footer>
+    <div className="noise-overlay gradient-mesh relative min-h-screen">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        <main>
+          <HeroSection />
+          <FeaturedSection />
+          <MajorPlayersSection />
+          <NotableMentionsSection />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }
